@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NexaMate Study Platform: plataforma de estudio para organizar contenidos, practicar ejercicios, hacer pruebas de alternativas y revisar fórmulas clave."
+    />
+    <title>NexaMate Study Platform</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='white'%3ENM%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="NexaMate Study Platform">
+        <span>NM</span>
+        <strong>NexaMate <small>Study Platform</small></strong>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="top-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <button type="button" data-view="inicio">Contenidos</button>
+        <button type="button" data-view="practica">Ejercitación</button>
+        <button type="button" data-view="repaso">Pruebas</button>
+        <button type="button" data-view="chuleta">Chuleta</button>
+        <a href="#progreso">Progreso</a>
+        <a href="#canvas">Canvas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar tema">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">Oscuro</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-nav" hidden>
+      <a href="#inicio">Inicio</a>
+      <button type="button" data-view="inicio">Contenidos</button>
+      <button type="button" data-view="practica">Ejercitación</button>
+      <button type="button" data-view="repaso">Pruebas</button>
+      <button type="button" data-view="chuleta">Chuleta</button>
+      <a href="#progreso">Progreso</a>
+      <a href="#canvas">Canvas</a>
+    </div>
+
+    <main id="contenido">
+      <section id="inicio" class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Plataforma de estudio</p>
+          <h1 id="hero-title">Plataforma de estudio NexaMate</h1>
+          <p>
+            Organiza tus contenidos, repasa materias, practica ejercicios y evalúa tu avance con pruebas de alternativas
+            por tema.
+          </p>
+          <div class="hero-actions" aria-label="Accesos principales">
+            <button class="button primary" type="button" data-view="inicio">Explorar contenidos</button>
+            <button class="button secondary" type="button" data-view="practica">Practicar ejercicios</button>
+            <button class="button secondary" type="button" data-view="repaso">Hacer una prueba</button>
+            <button class="button ghost" type="button" data-view="chuleta">Ver chuleta</button>
+          </div>
+          <ul class="hero-badges" aria-label="Funciones principales">
+            <li>Contenidos por módulo</li>
+            <li>Ejercitación guiada</li>
+            <li>Pruebas por materia</li>
+            <li>Progreso guardado</li>
+          </ul>
+        </div>
+
+        <aside class="hero-panel service-panel" aria-label="Resumen de progreso">
+          <div class="progress-card">
+            <div>
+              <span id="progressPercent">0%</span>
+              <p id="progressText">0 temas revisados</p>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progressBar"></span>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <article>
+              <strong>10</strong>
+              <span>Módulos</span>
+            </article>
+            <article>
+              <strong>100+</strong>
+              <span>Ejercicios</span>
+            </article>
+            <article>
+              <strong>8</strong>
+              <span>Pruebas</span>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section id="dashboard" class="page-section quick-access-section" aria-labelledby="dashboard-title">
+        <div class="section-heading wide-heading">
+          <p class="section-kicker">Dashboard</p>
+          <h2 id="dashboard-title">¿Qué quieres estudiar hoy?</h2>
+          <p>Elige una acción rápida y NexaMate abrirá el recurso correspondiente dentro de la misma página.</p>
+        </div>
+        <div class="quick-access-grid">
+          <button class="quick-access-card" type="button" data-view="inicio">
+            <span>01</span>
+            <h3>Repasar contenidos</h3>
+            <p>Explora explicaciones, fórmulas, ejemplos y errores típicos por materia.</p>
+            <strong>Ver contenidos</strong>
+          </button>
+          <button class="quick-access-card" type="button" data-view="practica">
+            <span>02</span>
+            <h3>Practicar ejercicios</h3>
+            <p>Resuelve ejercicios por tema y revisa la solución paso a paso.</p>
+            <strong>Practicar</strong>
+          </button>
+          <button class="quick-access-card" type="button" data-view="repaso">
+            <span>03</span>
+            <h3>Hacer prueba de alternativas</h3>
+            <p>Evalúa tu comprensión con cuestionarios por materia.</p>
+            <strong>Hacer prueba</strong>
+          </button>
+          <button class="quick-access-card" type="button" data-view="chuleta">
+            <span>04</span>
+            <h3>Revisar chuleta</h3>
+            <p>Consulta fórmulas y propiedades importantes de forma rápida.</p>
+            <strong>Ver chuleta</strong>
+          </button>
+          <a class="quick-access-card" href="#progreso">
+            <span>05</span>
+            <h3>Ver progreso</h3>
+            <p>Revisa qué contenidos has marcado como estudiados.</p>
+            <strong>Ver progreso</strong>
+          </a>
+          <a class="quick-access-card" href="#canvas">
+            <span>06</span>
+            <h3>Importar desde Canvas</h3>
+            <p>Próximamente: organiza materias automáticamente desde cursos importados.</p>
+            <strong>Ver integración Canvas</strong>
+          </a>
+        </div>
+      </section>
+
+      <section id="recursos" class="page-section resources-section" aria-labelledby="recursos-title">
+        <div class="section-heading wide-heading">
+          <p class="section-kicker">Centro de estudio</p>
+          <h2 id="recursos-title">Contenidos y ejercicios NexaMate</h2>
+          <p>
+            Usa el buscador, cambia de módulo, practica por área, revisa la chuleta o toma una prueba de alternativas.
+          </p>
+        </div>
+
+        <div class="resource-card-grid">
+          <article class="resource-mini-card is-featured-resource">
+            <span>Contenido</span>
+            <h3>Módulos explicativos</h3>
+            <p>Definiciones, fórmulas, ejemplos resueltos, errores típicos y mini ejercicios.</p>
+            <button class="button primary" type="button" data-view="inicio">Ver contenidos</button>
+          </article>
+          <article class="resource-mini-card">
+            <span>Práctica</span>
+            <h3>Ejercitación por área</h3>
+            <p>Ejercicios separados por materia con solución desplegable.</p>
+            <button class="button secondary" type="button" data-view="practica">Practicar</button>
+          </article>
+          <article class="resource-mini-card">
+            <span>Pruebas</span>
+            <h3>Pruebas de alternativas</h3>
+            <p>Cuestionarios por materia con feedback inmediato y recomendación de repaso.</p>
+            <button class="button secondary" type="button" data-view="repaso">Hacer prueba</button>
+          </article>
+          <article class="resource-mini-card">
+            <span>Fórmulas</span>
+            <h3>Chuleta de fórmulas</h3>
+            <p>Propiedades y reglas importantes para revisar antes de practicar.</p>
+            <button class="button secondary" type="button" data-view="chuleta">Ver chuleta</button>
+          </article>
+        </div>
+
+        <div class="resource-platform" aria-label="Plataforma de estudio NexaMate">
+          <section class="control-band" aria-labelledby="herramientas-title">
+            <div>
+              <p class="section-kicker" id="activeViewKicker">Recursos</p>
+              <h2 id="herramientas-title">Explorar recursos</h2>
+              <p id="activeViewSummary">
+                Entra a contenidos, ejercitación, pruebas o chuleta sin salir de la página.
+              </p>
+            </div>
+            <label class="search-box" for="searchInput">
+              <span>Buscar dentro del módulo seleccionado</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Ej: derivada, racionales, ángulo doble..."
+                autocomplete="off"
+              />
+            </label>
+          </section>
+
+          <div class="study-shell">
+            <aside class="side-nav" aria-label="Navegación por recursos">
+              <p>Explorar</p>
+              <button type="button" data-view="inicio">Inicio recursos</button>
+              <p>Contenidos</p>
+              <button type="button" data-view="modulo-algebra">Álgebra y ecuaciones</button>
+              <button type="button" data-view="modulo-inecuaciones">Inecuaciones y signos</button>
+              <button type="button" data-view="modulo-trig-basica">Trigonometría básica</button>
+              <button type="button" data-view="modulo-identidades">Identidades y fórmulas</button>
+              <button type="button" data-view="modulo-funciones">Funciones y gráficos</button>
+              <button type="button" data-view="modulo-limites">Límites y continuidad</button>
+              <button type="button" data-view="modulo-derivadas">Derivadas</button>
+              <button type="button" data-view="modulo-integrales">Integrales</button>
+              <button type="button" data-view="modulo-lineal">Álgebra lineal inicial</button>
+              <button type="button" data-view="modulo-diferenciales">Ecuaciones diferenciales</button>
+              <p>Entrenamiento</p>
+              <button type="button" data-view="practica">Ejercitación por área</button>
+              <button type="button" data-view="repaso">Pruebas</button>
+              <button type="button" data-view="chuleta">Chuleta de fórmulas</button>
+            </aside>
+
+            <div class="content-stack">
+              <section id="resourceHome" class="resource-section home-section" aria-labelledby="resource-home-title">
+                <div class="section-heading">
+                  <p class="section-kicker">Inicio recursos</p>
+                  <h2 id="resource-home-title">Biblioteca de estudio</h2>
+                  <p>
+                    Selecciona un módulo para abrir contenidos completos o entra directo a práctica, pruebas y chuleta.
+                  </p>
+                </div>
+                <div class="dashboard-grid" aria-label="Módulos disponibles">
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-algebra">
+                    <span>01</span>
+                    <h3>Álgebra y ecuaciones</h3>
+                    <p>Cuadráticas, logaritmos, exponenciales, sistemas y problemas de planteo.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-inecuaciones">
+                    <span>02</span>
+                    <h3>Inecuaciones y signos</h3>
+                    <p>Intervalos, valor absoluto, racionales y tablas de signos.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-trig-basica">
+                    <span>03</span>
+                    <h3>Trigonometría básica</h3>
+                    <p>Ángulos, razones trigonométricas, elevación, depresión y signos.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-identidades">
+                    <span>04</span>
+                    <h3>Identidades y fórmulas</h3>
+                    <p>Paridad, suma y resta, ángulo doble, medio, triple y prostaféresis.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-funciones">
+                    <span>05</span>
+                    <h3>Funciones y gráficos</h3>
+                    <p>Dominio, composición, inversa, transformaciones y modelos iniciales.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-limites">
+                    <span>06</span>
+                    <h3>Límites y continuidad</h3>
+                    <p>Límites laterales, continuidad, asíntotas y técnicas algebraicas.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-derivadas">
+                    <span>07</span>
+                    <h3>Derivadas</h3>
+                    <p>Reglas, interpretación, optimización, implícita y derivadas superiores.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-integrales">
+                    <span>08</span>
+                    <h3>Integrales</h3>
+                    <p>Antiderivadas, sustitución, partes, áreas, volúmenes y fracciones parciales.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-lineal">
+                    <span>09</span>
+                    <h3>Álgebra lineal inicial</h3>
+                    <p>Matrices, determinantes, inversa, sistemas, núcleo e imagen.</p>
+                  </button>
+                  <button class="dashboard-card is-ready" type="button" data-view="modulo-diferenciales">
+                    <span>10</span>
+                    <h3>Ecuaciones diferenciales</h3>
+                    <p>Primer orden, separables, lineales, característico y Laplace básico.</p>
+                  </button>
+                </div>
+              </section>
+
+              <section id="modulesContainer" class="modules-container" aria-live="polite"></section>
+
+              <section id="chuleta" class="resource-section" aria-labelledby="chuleta-title" hidden>
+                <div class="section-heading">
+                  <p class="section-kicker">Consulta rápida</p>
+                  <h2 id="chuleta-title">Chuleta de fórmulas</h2>
+                </div>
+                <div id="cheatsheetGrid" class="cheatsheet-grid"></div>
+              </section>
+
+              <section id="repaso" class="resource-section" aria-labelledby="repaso-title" hidden>
+                <div class="section-heading">
+                  <p class="section-kicker">Evalúa tu avance</p>
+                  <h2 id="repaso-title">Pruebas de alternativas por materia</h2>
+                  <p>Elige una prueba, responde con corrección inmediata y usa el resultado para decidir qué repasar.</p>
+                </div>
+                <div id="testChooser" class="test-chooser">
+                  <div class="test-chooser-heading">
+                    <div>
+                      <p class="section-kicker">Elige una prueba</p>
+                      <h3>Mini pruebas por materia</h3>
+                    </div>
+                    <span>Corrección inmediata</span>
+                  </div>
+                  <div id="testCards" class="test-card-grid"></div>
+                </div>
+
+                <div id="quizRunner" class="quiz-wrap active-test-panel" aria-labelledby="quizModule" hidden>
+                  <article class="quiz-card" id="quizCard" aria-live="polite">
+                    <div class="quiz-meta">
+                      <p id="quizModule" tabindex="-1"></p>
+                      <strong id="quizScore">0 correctas de 0 respondidas</strong>
+                    </div>
+                    <div class="quiz-progress">
+                      <span id="quizProgressText">Pregunta 1 de 1</span>
+                      <div class="quiz-progress-track" aria-hidden="true">
+                        <span id="quizProgressBar"></span>
+                      </div>
+                    </div>
+                    <div class="quiz-topic-row">
+                      <span id="quizTopic"></span>
+                      <span id="quizDifficulty"></span>
+                    </div>
+                    <h3 id="quizQuestion"></h3>
+                    <form id="quizOptions" class="quiz-options"></form>
+                    <div id="quizFeedback" class="quiz-feedback" hidden></div>
+                  </article>
+                  <div class="quiz-actions">
+                    <button id="checkQuiz" class="button primary" type="button">Responder</button>
+                    <button id="nextQuiz" class="button secondary" type="button">Siguiente pregunta</button>
+                    <button id="resetQuiz" class="button ghost" type="button">Reintentar prueba</button>
+                    <button id="backToTests" class="button ghost" type="button">Volver a pruebas</button>
+                  </div>
+                </div>
+
+                <article id="quizResult" class="quiz-result" hidden></article>
+              </section>
+
+              <section id="practica" class="resource-section" aria-labelledby="practica-title" hidden>
+                <div class="section-heading">
+                  <p class="section-kicker">Entrenamiento</p>
+                  <h2 id="practica-title">Ejercitación por área temática</h2>
+                  <p>Elige un área, intenta resolver y luego abre la solución paso a paso.</p>
+                </div>
+                <div id="practiceFilters" class="practice-filter-bar" aria-label="Filtrar ejercitación por área"></div>
+                <div id="practiceGrid" class="practice-grid"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ruta" class="page-section study-route-section" aria-labelledby="ruta-title">
+        <div class="section-heading wide-heading">
+          <p class="section-kicker">Ruta de estudio</p>
+          <h2 id="ruta-title">Ruta sugerida para Cálculo I</h2>
+          <p>Una ruta demo que luego podrá generarse con información importada desde Canvas.</p>
+        </div>
+        <div class="route-grid">
+          <article class="route-card">
+            <span>1</span>
+            <h3>Límites y continuidad</h3>
+            <p>Revisa límites laterales, continuidad y técnicas algebraicas.</p>
+            <div class="route-actions">
+              <button type="button" class="button secondary" data-view="modulo-limites">Repasar</button>
+              <button type="button" class="button ghost" data-view="practica">Practicar</button>
+              <button type="button" class="button ghost" data-view="repaso">Hacer prueba</button>
+            </div>
+          </article>
+          <article class="route-card">
+            <span>2</span>
+            <h3>Derivadas</h3>
+            <p>Entrena reglas, interpretación, optimización y derivación implícita.</p>
+            <div class="route-actions">
+              <button type="button" class="button secondary" data-view="modulo-derivadas">Repasar</button>
+              <button type="button" class="button ghost" data-view="practica">Practicar</button>
+              <button type="button" class="button ghost" data-view="repaso">Hacer prueba</button>
+            </div>
+          </article>
+          <article class="route-card">
+            <span>3</span>
+            <h3>Aplicaciones de derivadas</h3>
+            <p>Conecta crecimiento, extremos, concavidad y problemas de optimización.</p>
+            <div class="route-actions">
+              <button type="button" class="button secondary" data-view="modulo-derivadas">Repasar</button>
+              <button type="button" class="button ghost" data-view="practica">Practicar</button>
+              <button type="button" class="button ghost" data-view="repaso">Hacer prueba</button>
+            </div>
+          </article>
+          <article class="route-card">
+            <span>4</span>
+            <h3>Integrales</h3>
+            <p>Avanza desde antiderivadas hacia áreas, volúmenes y técnicas de integración.</p>
+            <div class="route-actions">
+              <button type="button" class="button secondary" data-view="modulo-integrales">Repasar</button>
+              <button type="button" class="button ghost" data-view="practica">Practicar</button>
+              <button type="button" class="button ghost" data-view="repaso">Hacer prueba</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="temas" class="page-section topics-section" aria-labelledby="temas-title">
+        <div class="section-heading wide-heading">
+          <p class="section-kicker">Mapa de materias</p>
+          <h2 id="temas-title">Áreas disponibles en la plataforma</h2>
+          <p>Filtra el mapa para ubicar rápidamente contenidos que quieras sumar a tu ruta de estudio.</p>
+        </div>
+        <div id="topicCategoryFilters" class="topic-category-filters" aria-label="Filtrar mapa de materias">
+          <button class="is-active" type="button" data-topic-category="all">Todo</button>
+          <button type="button" data-topic-category="precalculo">Precálculo</button>
+          <button type="button" data-topic-category="calculo">Cálculo</button>
+          <button type="button" data-topic-category="lineal">Álgebra lineal</button>
+          <button type="button" data-topic-category="diferenciales">Diferenciales</button>
+        </div>
+        <div id="workTopicsGrid" class="work-topic-grid">
+          <article class="work-topic-card" data-topic-category="precalculo">
+            <h3>Álgebra, funciones y trigonometría</h3>
+            <p>Base para ecuaciones, modelos, gráficos, razones trigonométricas e identidades.</p>
+            <div class="topic-chip-list">
+              <span>Cuadráticas</span><span>Logaritmos</span><span>Sistemas</span><span>Funciones</span><span>Trigonometría</span>
+            </div>
+          </article>
+          <article class="work-topic-card" data-topic-category="calculo">
+            <h3>Cálculo inicial</h3>
+            <p>Límites, continuidad, derivadas, aplicaciones e integrales básicas.</p>
+            <div class="topic-chip-list">
+              <span>Límites</span><span>Continuidad</span><span>Derivadas</span><span>Integrales</span>
+            </div>
+          </article>
+          <article class="work-topic-card" data-topic-category="lineal">
+            <h3>Álgebra lineal inicial</h3>
+            <p>Matrices, determinantes, inversa, sistemas, núcleo e imagen.</p>
+            <div class="topic-chip-list">
+              <span>Matrices</span><span>Determinantes</span><span>Sistemas</span><span>Subespacios</span>
+            </div>
+          </article>
+          <article class="work-topic-card" data-topic-category="diferenciales">
+            <h3>Ecuaciones diferenciales introductorias</h3>
+            <p>Primer orden, separables, lineales, coeficientes constantes y Laplace básico.</p>
+            <div class="topic-chip-list">
+              <span>Separables</span><span>Lineales</span><span>Característico</span><span>Laplace</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="progreso" class="page-section progress-section" aria-labelledby="progreso-title">
+        <div class="section-heading wide-heading">
+          <p class="section-kicker">Progreso guardado</p>
+          <h2 id="progreso-title">Tu avance se guarda en este navegador</h2>
+          <p>
+            Cuando marcas temas como revisados, NexaMate actualiza la barra de progreso con localStorage. No necesita
+            backend ni base de datos externa.
+          </p>
+        </div>
+        <div class="progress-dashboard">
+          <article class="progress-card">
+            <div>
+              <span id="progressPercentMirror">Local</span>
+              <p>El progreso principal aparece arriba y se actualiza automáticamente.</p>
+            </div>
+          </article>
+          <article class="resource-mini-card">
+            <span>Cómo usarlo</span>
+            <h3>Marca contenidos revisados</h3>
+            <p>Abre un módulo, estudia un tema y presiona “Marcar como revisado” para registrar avance.</p>
+            <button class="button secondary" type="button" data-view="inicio">Ir a contenidos</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="canvas" class="page-section canvas-section" aria-labelledby="canvas-title">
+        <div class="section-heading wide-heading">
+          <p class="section-kicker">Integración futura</p>
+          <h2 id="canvas-title">Integración con Canvas</h2>
+          <p>
+            Esta sección está pensada para conectar o importar información de cursos desde Canvas y transformar esos
+            contenidos en una ruta de estudio dentro de NexaMate.
+          </p>
+        </div>
+        <div class="canvas-lab-grid">
+          <article class="canvas-import-card">
+            <span class="status-pill">Próximamente</span>
+            <h3>Importador de cursos de prueba</h3>
+            <p>
+              Carga un archivo JSON con cursos, módulos y evaluaciones para visualizar cómo NexaMate podría sugerir
+              contenidos, ejercicios y pruebas relacionadas.
+            </p>
+            <label class="file-import-box" for="canvasFile">
+              <span>Archivo `.json` de ejemplo</span>
+              <input id="canvasFile" type="file" accept=".json,application/json" />
+            </label>
+            <button id="loadCanvasDemo" class="button secondary" type="button">Cargar demo de Canvas</button>
+            <p id="canvasImportStatus" class="canvas-status" aria-live="polite"></p>
+          </article>
+          <article class="canvas-import-card">
+            <span class="status-pill">Arquitectura preparada</span>
+            <h3>Formato esperado</h3>
+            <pre><code>{
+  "courses": [
+    {
+      "name": "Cálculo I",
+      "modules": ["Límites", "Derivadas", "Integrales"],
+      "assignments": [
+        {
+          "title": "Control 1",
+          "dueDate": "2026-07-15",
+          "topics": ["Límites", "Continuidad"]
+        }
+      ]
+    }
+  ]
+}</code></pre>
+          </article>
+        </div>
+        <div id="importedCourses" class="imported-course-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="mobile-sticky-actions" aria-label="Acciones rápidas">
+      <button type="button" data-view="practica">Practicar</button>
+      <button type="button" data-view="repaso">Pruebas</button>
+    </div>
+
+    <footer class="site-footer">
+      <div>
+        <strong>NexaMate Study Platform</strong>
+        <p>Plataforma de estudio para repasar contenidos, practicar ejercicios y evaluar avance.</p>
+      </div>
+      <nav aria-label="Navegación secundaria">
+        <a href="#recursos">Contenidos</a>
+        <button type="button" data-view="practica">Ejercitación</button>
+        <button type="button" data-view="repaso">Pruebas</button>
+        <button type="button" data-view="chuleta">Chuleta</button>
+        <a href="#progreso">Progreso</a>
+        <a href="#canvas">Canvas</a>
+      </nav>
+    </footer>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>
